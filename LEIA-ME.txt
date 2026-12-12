@@ -1,3 +1,5 @@
-MONO 2.6.2 — Smart Reclassification
+MONO 2.6.3 — Smart Reclassification
 Faça backup antes de atualizar. Publique os arquivos na raiz do GitHub Pages. Não desinstale o PWA.
 Carteira > Contas: editar classificação, selecionar similares, proteger exceções, histórico e desfazer última operação.
+
+2.6.3: ordenação por similares pendentes no histórico e seleção manual em massa, sem alterar regras de fornecedor.
