@@ -1,1 +1,3 @@
-MONO 2.6.0 — nova marca felina. Substitua os arquivos mantendo a mesma URL. Faça backup criptografado antes. O ícone instalado pode permanecer em cache no iOS. Não desinstale sem backup.
+MONO 2.6.1 — Smart Classification
+Faça backup antes de atualizar. Publique os arquivos na raiz do GitHub Pages. Não desinstale o PWA.
+Carteira > Contas: filtros, classificação em massa, regras e titularidade.
