@@ -1,1 +1,1 @@
-MONO 2.5.1 — nova marca felina. Substitua os arquivos mantendo a mesma URL. Faça backup criptografado antes. O ícone instalado pode permanecer em cache no iOS. Não desinstale sem backup.
+MONO 2.6.0 — nova marca felina. Substitua os arquivos mantendo a mesma URL. Faça backup criptografado antes. O ícone instalado pode permanecer em cache no iOS. Não desinstale sem backup.
