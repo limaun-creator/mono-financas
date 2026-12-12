@@ -1,0 +1,2 @@
+MONO 1.0
+Teste no computador abrindo index.html. Para instalar no iPhone, publique index.html, manifest.json, sw.js e os dois PNGs na raiz de um site HTTPS (por exemplo GitHub Pages). Abra o endereço no Safari e escolha Compartilhar > Adicionar à Tela de Início. Após a primeira visita online, o service worker permite acesso offline. Dados locais não migram automaticamente entre dispositivos ou endereços; exporte e restaure backup JSON. CSV abre no Excel. Não há autenticação, integração bancária ou sincronização. Não publique seus backups no repositório. 
