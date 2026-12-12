@@ -1,2 +1,1 @@
-MONO 2.4.1 — Cat GIF Edition
-Backup criptografado antes de atualizar. Substitua todos os arquivos e a pasta cats. Não apague o armazenamento. Imagens fornecidas pelo usuário; créditos visíveis preservados. Uso não comercial não garante autorização de redistribuição. Face ID automático experimental.
+MONO 2.5.1 — nova marca felina. Substitua os arquivos mantendo a mesma URL. Faça backup criptografado antes. O ícone instalado pode permanecer em cache no iOS. Não desinstale sem backup.
