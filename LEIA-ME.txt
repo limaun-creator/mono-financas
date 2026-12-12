@@ -1,5 +1,3 @@
-MONO 2.7.1 — Smart Reclassification
-Faça backup antes de atualizar. Publique os arquivos na raiz do GitHub Pages. Não desinstale o PWA.
-Carteira > Contas: editar classificação, selecionar similares, proteger exceções, histórico e desfazer última operação.
-
-2.7.1: ordenação por similares pendentes no histórico e seleção manual em massa, sem alterar regras de fornecedor.
+MONO 2.8.2 — MultiCard
+Faça backup antes de atualizar. Publique todos os arquivos na raiz do GitHub Pages. Não desinstale o PWA nem limpe os dados.
+Ícone iOS dedicado e versão na tela de desbloqueio. O iOS pode manter o ícone antigo em atalhos existentes.
