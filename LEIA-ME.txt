@@ -1,3 +1,5 @@
-MONO 2.8.2 — MultiCard
+MONO 2.8.4 — MultiCard
 Faça backup antes de atualizar. Publique todos os arquivos na raiz do GitHub Pages. Não desinstale o PWA nem limpe os dados.
 Ícone iOS dedicado e versão na tela de desbloqueio. O iOS pode manter o ícone antigo em atalhos existentes.
+
+Confirmação e opção de pular fatura antes e depois dos lançamentos.
