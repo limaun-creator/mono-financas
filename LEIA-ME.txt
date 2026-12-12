@@ -1,2 +1,2 @@
-MONO 2.4.0 — The Cat Edition
-Faça backup criptografado antes de atualizar. Substitua todos os arquivos, incluindo a pasta cats. Não apague o armazenamento. Face ID automático experimental; botão manual permanece. Ilustrações SVG originais, sem GIFs de terceiros. Importações anteriores mantidas.
+MONO 2.4.1 — Cat GIF Edition
+Backup criptografado antes de atualizar. Substitua todos os arquivos e a pasta cats. Não apague o armazenamento. Imagens fornecidas pelo usuário; créditos visíveis preservados. Uso não comercial não garante autorização de redistribuição. Face ID automático experimental.
