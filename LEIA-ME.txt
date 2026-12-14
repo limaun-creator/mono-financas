@@ -1,5 +1,5 @@
-MONO 2.8.4 — MultiCard
-Faça backup antes de atualizar. Publique todos os arquivos na raiz do GitHub Pages. Não desinstale o PWA nem limpe os dados.
-Ícone iOS dedicado e versão na tela de desbloqueio. O iOS pode manter o ícone antigo em atalhos existentes.
-
-Confirmação e opção de pular fatura antes e depois dos lançamentos.
+MONO 2.23.0 — Identidade visual
+Faça backup antes de atualizar. Publique todos os arquivos na raiz do GitHub Pages, incluindo brand/ e brand.css. Não desinstale o PWA nem limpe os dados.
+O iOS pode manter o ícone antigo em atalhos existentes. Não é necessário remover o app para usar a nova interface.
+Paleta e mascote do guia fornecido. Wordmark em curvas. A fonte Inter é usada quando instalada; nos demais dispositivos, a fonte do sistema é usada sem requisições de fontes externas.
+A criptografia, formatos de dados, cálculo e conciliação permanecem os mesmos.
