@@ -1,0 +1,23 @@
+✔ home sem dados (38.694928ms)
+✔ backup malformado não grava (0.828416ms)
+✔ backup antigo e recuperação criptografada (22.913899ms)
+✔ rollback após erro na tela (4.11875ms)
+✔ duplicidade "12:34:59" (0.899962ms)
+✔ duplicidade 45299/86400 (16.469383ms)
+✔ último minuto (0.271202ms)
+✔ carteira filtrada mantém par (15.003732ms)
+✔ consumo separado (0.539168ms)
+✔ cartão de lançamento (2.24369ms)
+✔ cache inclui scripts e arquivos existentes (2.046919ms)
+✔ seleção explícita mantém compra distinta (5.219505ms)
+✔ transferência e pagamento não duplicam gasto, estorno reduz total (15.786808ms)
+✔ estrutura incompatível e data inválida (0.793444ms)
+✔ sem espaço para recuperação não altera o cofre (0.184654ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.444102
