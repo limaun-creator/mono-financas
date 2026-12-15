@@ -126,6 +126,7 @@ function showApp(){
   resetIdle()
 }
 function bootVault(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return;
   try{
     document.body.classList.toggle('dark',matchMedia('(prefers-color-scheme: dark)').matches);
     if(!crypto.subtle)throw Error('Abra o MONO via HTTPS.');
@@ -134,6 +135,7 @@ function bootVault(){
   }catch(e){status('Não foi possível abrir o cofre: '+e.message)}
 }
 function persist(d){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return Promise.resolve();
   if(!secret||locking)return Promise.reject(Error('Cofre bloqueado.'));
   let snapshot=JSON.stringify({...d,schemaVersion:2}),raw=secret;
   let job=queue.catch(()=>{}).then(async()=>{
@@ -146,6 +148,7 @@ function persist(d){
   return job
 }
 async function lockVault(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoSwitchDemo();
   if(!secret||locking)return;
   locking=true;
   document.querySelector('main').hidden=true;
@@ -160,6 +163,7 @@ async function lockVault(){
   preview=null;
   bankPreview=null;
   $('view').replaceChildren();
+  if(typeof monoPrivacyReset==='function')monoPrivacyReset();
   $('cats').replaceChildren();
   $('nav').replaceChildren();
   form.reset();
@@ -178,6 +182,7 @@ async function bioRaw(b){
   return openSeal(await aes(r),b.wrap)
 }
 async function enableBio(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   enrolling=true;
   clearTimeout(idle);
   try{
@@ -200,6 +205,7 @@ async function enableBio(){
   }catch(e){alert(vaultError(e,'bio'))}finally{enrolling=false;resetIdle();if(document.hidden)lockVault()}
 }
 async function disableBio(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   await queue;
   let v={...vault};
   delete v.bio;
@@ -208,6 +214,7 @@ async function disableBio(){
   alert('Desbloqueio por passkey removido do MONO.')
 }
 function downloadVault(source=vault,name='mono-backup-criptografado.json'){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   let a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(source)],{type:'application/json'}));
   a.download=name;
@@ -215,6 +222,7 @@ function downloadVault(source=vault,name='mono-backup-criptografado.json'){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 async function restoreSecure(e){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   try{
     let d=JSON.parse(await e.target.files[0].text());
     if(d.version===1&&d.wrap&&d.payload){

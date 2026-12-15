@@ -1,28 +1,30 @@
 MONO · desbloqueio password Error
-✔ confirmação sem prompt, criação e reabertura (196.652053ms)
-✔ home sem dados (23.35795ms)
-✔ backup malformado não grava (0.734738ms)
-✔ backup antigo e recuperação criptografada (12.419266ms)
-✔ rollback após erro na tela (1.35085ms)
-✔ duplicidade "12:34:59" (0.707437ms)
-✔ duplicidade 45299/86400 (0.280035ms)
-✔ último minuto (0.136412ms)
-✔ carteira filtrada mantém par (3.236021ms)
-✔ consumo separado (0.410758ms)
-✔ cartão de lançamento (1.630905ms)
-✔ cache inclui scripts e arquivos existentes (1.64106ms)
-✔ seleção explícita mantém compra distinta (4.56624ms)
-✔ transferência e pagamento não duplicam gasto, estorno reduz total (13.397163ms)
-✔ estrutura incompatível e data inválida (0.714078ms)
-✔ sem espaço para recuperação não altera o cofre (0.171133ms)
-✔ projeção integrada com 12 meses sem lançamentos (5.711676ms)
-✔ resultado negativo com acumulado positivo e mês zerado (1.72296ms)
-✔ todos os meses deficitários mantêm escala válida (4.996837ms)
-ℹ tests 19
+✔ confirmação sem prompt, criação e reabertura (555.117279ms)
+✔ demo boots and stays isolated from real vault and recovery (125.602198ms)
+✔ monetary masking keeps the real amount intact, including negative and nonbreaking spaces (71.242528ms)
+✔ home sem dados (126.311712ms)
+✔ backup malformado não grava (3.933793ms)
+✔ backup antigo e recuperação criptografada (155.545081ms)
+✔ rollback após erro na tela (7.468963ms)
+✔ duplicidade "12:34:59" (6.838469ms)
+✔ duplicidade 45299/86400 (0.653559ms)
+✔ último minuto (0.77287ms)
+✔ carteira filtrada mantém par (4.963672ms)
+✔ consumo separado (2.615017ms)
+✔ cartão de lançamento (3.196708ms)
+✔ cache inclui scripts e arquivos existentes (13.370383ms)
+✔ seleção explícita mantém compra distinta (13.776579ms)
+✔ transferência e pagamento não duplicam gasto, estorno reduz total (4.61165ms)
+✔ estrutura incompatível e data inválida (4.860786ms)
+✔ sem espaço para recuperação não altera o cofre (0.455349ms)
+✔ projeção integrada com 12 meses sem lançamentos (20.16153ms)
+✔ resultado negativo com acumulado positivo e mês zerado (5.638613ms)
+✔ todos os meses deficitários mantêm escala válida (11.536339ms)
+ℹ tests 21
 ℹ suites 0
-ℹ pass 19
+ℹ pass 21
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 308.754167
+ℹ duration_ms 1082.741868

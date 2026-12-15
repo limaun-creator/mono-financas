@@ -21,6 +21,7 @@ function validate(d) {
   }
 }
 async function replaceVault(d) {
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   validate(d)
   const previous = data
   const next = {...d,schemaVersion:2}
@@ -43,6 +44,7 @@ async function replaceVault(d) {
   }
 }
 function downloadRecovery(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   const raw=localStorage.getItem(VK+'-recovery')
   if(!raw) return alert('Ainda não há cópia anterior.')
   downloadVault(JSON.parse(raw),'mono-antes-da-restauracao.json')

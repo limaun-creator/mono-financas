@@ -6,7 +6,7 @@ const node={content:{children:[]},value:'',style:{},dataset:{},classList:{toggle
 const store=new Map()
 const ctx=vm.createContext({console,TextEncoder,TextDecoder,crypto,btoa,atob,Intl,Date,document:{createElement:()=>node,querySelector:()=>node,getElementById:()=>node,body:node,querySelectorAll:()=>[],addEventListener(){}},window:node,navigator:{},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
 const run=s=>vm.runInContext(s,ctx)
-for(const f of [...files.filter(x=>x!=='vault.js'),'vault.js'])vm.runInContext(read(f),ctx,{filename:f})
+for(const f of [...files.filter(x=>x!=='vault.js'&&x!=='privacy.js'),'vault.js'])vm.runInContext(read(f),ctx,{filename:f})
 run(`
 const empty=()=>({tx:[],assets:[],bud:{}})
 data=empty()

@@ -226,5 +226,5 @@ function auditEdit(i,explicit=null,onSaved=null){
 }
 $('theme').onclick=()=>{data.dark=!data.dark;save()};
 $('month').onchange=render;
-window.addEventListener("DOMContentLoaded",()=>bootVault());
+window.addEventListener("DOMContentLoaded",()=>monoPrivacyBoot());
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').then(watchUpdate).catch(()=>{});

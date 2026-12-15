@@ -100,6 +100,8 @@ function addAsset(){
   save()
 }
 async function exportFile(backup){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
+  if(typeof monoMasked!=='undefined'&&monoMasked)return alert("Mostre os valores antes de exportar.");
   if(backup){try{await persist(data);downloadVault();}catch(e){alert(e.message)}return;}
   if(!confirm("CSV sem criptografia. Continuar?"))return;
   let content=backup?JSON.stringify(data,null,2):'Data;Tipo;Descrição;Categoria;Pagamento;Valor\n'+allTx().map(t=>[t.date,t.type==='income'?'Receita':'Despesa',t.desc,t.cat,t.pay,t.amount.toFixed(2).replace('.',',')].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');
@@ -110,6 +112,7 @@ async function exportFile(backup){
   setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function restoreLegacy(e){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   let f=e.target.files[0];
   if(!f)return;
   f.text().then(s=>{
@@ -178,6 +181,7 @@ function subnav(items){
   return `<div class="subnav">${items.map(([i,n])=>`<button class="${tab===i?'active':''}" onclick="go(${i})">${n}</button>`).join('')}</div>`
 }
 async function checkUpdate(){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();
   try{
     let r=await navigator.serviceWorker.getRegistration();
     if(!r)throw Error('Atualização indisponível neste navegador.');
@@ -188,7 +192,8 @@ async function checkUpdate(){
 function importHub(){
   return `<section><h2>Importar documentos</h2><button class="wide" style="text-align:left;padding:16px" onclick="openImport(5)"><b>💳 Importar faturas</b><br><small>Cartões de crédito · PDF e OFX</small></button><button class="wide" style="text-align:left;padding:16px" onclick="openImport(6)"><b>🏦 Importar extratos</b><br><small>Contas bancárias · PDF, CSV e OFX</small></button><p>Selecione vários arquivos de uma vez. Processamento local.</p><button class="wide" onclick="go(8)">Histórico de importações</button></section>`
 }
-function openImport(t){go(t);$(t===5?'cardImportFile':'bankImportFile').click()}
+function openImport(t){
+  if(typeof monoDemo!=='undefined'&&monoDemo)return monoDemoBlocked();go(t);$(t===5?'cardImportFile':'bankImportFile').click()}
 let uxChoice={};
 function uxSelect(t,k){uxChoice[t]=k;render();window.scrollTo(0,0)}
 function uxSections(html){
