@@ -1,4 +1,4 @@
-MONO 2.25.0 • Finanças pessoais
+MONO 2.26.0 • Finanças pessoais
 Use o endereço e o navegador habituais. Não desinstale o PWA nem limpe os dados.
 Guarde uma cópia criptografada externa antes de atualizar. Feche todas as janelas e reabra online para ativar a atualização.
 O cofre existente usa a mesma senha e permanece no dispositivo. A criação de cofre usa dois campos na tela. Se já tinha registros e aparecer a criação, confira o endereço e o perfil do navegador antes de continuar.

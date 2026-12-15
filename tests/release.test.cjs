@@ -76,3 +76,24 @@ test('sem espaço para recuperação não altera o cofre',async()=>{
    assert.equal(store.get('mono-vault-v1'),prior)
  }finally{ctx.localStorage.setItem=save}
 })
+
+test('projeção integrada com 12 meses sem lançamentos',()=>{
+ const view=run('data=empty();fcUI()')
+ assert.match(view,/12 meses zerados/)
+ assert.equal((view.match(/Ver composição/g)||[]).length,12)
+ assert.doesNotMatch(view,/NaN|Infinity/)
+ assert.match(html,/href="previsao.css"/)
+ assert.match(read('sw.js'),/previsao\.css/)
+})
+test('resultado negativo com acumulado positivo e mês zerado',()=>{
+ const view=run(`fcVisual([100,-40,0].map((net,i)=>({net,m:'2027-0'+(i+1),inc:100,out:100-net,acc:i?60:100,x:{inc:100,pi:0,exp:100-net,pe:0}})))`).replaceAll('\u00a0',' ')
+ assert.match(view,/Fev 2027 · − R\$ 40,00/)
+ assert.match(view,/Fev 2027 · \+ R\$ 60,00/)
+ for(const t of ['positivo','negativo','zerado'])assert.ok(view.includes('1 mês '+t))
+ assert.match(view,/fcDetail\('2027-02'\)/)
+})
+test('todos os meses deficitários mantêm escala válida',()=>{
+ const view=run(`fcVisual(Array.from({length:12},(_,i)=>({m:'2027-'+String(i+1).padStart(2,'0'),inc:0,out:100,net:-100,acc:-100*(i+1),x:{inc:0,pi:0,exp:100,pe:0}})))`)
+ assert.match(view,/12 meses negativos/)
+ assert.doesNotMatch(view,/NaN|Infinity|height:-/)
+})

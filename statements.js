@@ -358,7 +358,7 @@ async function readUnifiedBank(input){
       if(/\.ofx$/i.test(f.name)){let x=parseOFX(await f.text());x.filename=f.name;drafts.push(x);continue}
       if(/\.csv$/i.test(f.name)){legacy.push(f);continue}
       if(!/\.pdf$/i.test(f.name))throw Error('Formato não suportado: '+f.name);
-      let diagnostic={version:'2.25.0',file:f.name,pages:[]},t;
+      let diagnostic={version:'2.26.0',file:f.name,pages:[]},t;
       try{t=await unifiedPDF(f,diagnostic);diagnostic.text=t}catch(e){showImportDiagnostic(diagnostic,e);return}
       if(/Bradesco Celular/i.test(t)){legacy.push(f);continue}
       let x;

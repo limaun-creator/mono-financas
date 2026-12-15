@@ -1,25 +1,28 @@
 MONO · desbloqueio password Error
-✔ confirmação sem prompt, criação e reabertura (198.598707ms)
-✔ home sem dados (27.121549ms)
-✔ backup malformado não grava (0.79753ms)
-✔ backup antigo e recuperação criptografada (18.783064ms)
-✔ rollback após erro na tela (1.502703ms)
-✔ duplicidade "12:34:59" (0.915755ms)
-✔ duplicidade 45299/86400 (0.278943ms)
-✔ último minuto (0.106668ms)
-✔ carteira filtrada mantém par (3.380964ms)
-✔ consumo separado (0.403927ms)
-✔ cartão de lançamento (1.754386ms)
-✔ cache inclui scripts e arquivos existentes (1.444027ms)
-✔ seleção explícita mantém compra distinta (7.155203ms)
-✔ transferência e pagamento não duplicam gasto, estorno reduz total (23.271816ms)
-✔ estrutura incompatível e data inválida (0.977306ms)
-✔ sem espaço para recuperação não altera o cofre (0.206646ms)
-ℹ tests 16
+✔ confirmação sem prompt, criação e reabertura (196.652053ms)
+✔ home sem dados (23.35795ms)
+✔ backup malformado não grava (0.734738ms)
+✔ backup antigo e recuperação criptografada (12.419266ms)
+✔ rollback após erro na tela (1.35085ms)
+✔ duplicidade "12:34:59" (0.707437ms)
+✔ duplicidade 45299/86400 (0.280035ms)
+✔ último minuto (0.136412ms)
+✔ carteira filtrada mantém par (3.236021ms)
+✔ consumo separado (0.410758ms)
+✔ cartão de lançamento (1.630905ms)
+✔ cache inclui scripts e arquivos existentes (1.64106ms)
+✔ seleção explícita mantém compra distinta (4.56624ms)
+✔ transferência e pagamento não duplicam gasto, estorno reduz total (13.397163ms)
+✔ estrutura incompatível e data inválida (0.714078ms)
+✔ sem espaço para recuperação não altera o cofre (0.171133ms)
+✔ projeção integrada com 12 meses sem lançamentos (5.711676ms)
+✔ resultado negativo com acumulado positivo e mês zerado (1.72296ms)
+✔ todos os meses deficitários mantêm escala válida (4.996837ms)
+ℹ tests 19
 ℹ suites 0
-ℹ pass 16
+ℹ pass 19
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 333.759667
+ℹ duration_ms 308.754167

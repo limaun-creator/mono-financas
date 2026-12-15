@@ -106,9 +106,43 @@ function fcSeries(months){
     return {m,x,inc,out,net,acc}
   })
 }
-function fcGraph(a){
-  let max=Math.max(1,...a.flatMap(z=>[Math.abs(z.acc),z.inc,z.out])),y=v=>85-v/max*65,xx=i=>22+i*26;
-  return `<div class="insightpanel"><h3>Fluxo previsto · 12 meses</h3><small>Receitas · Despesas · Saldo acumulado (a partir de zero)</small><svg viewBox="0 0 330 170" style="width:100%;height:auto" role="img" aria-label="Gráfico de projeção financeira"><line x1="12" y1="85" x2="322" y2="85" stroke="currentColor" opacity=".25"/>${a.map((z,i)=>`<rect x="${xx(i)-7}" y="${y(z.inc)}" width="6" height="${85-y(z.inc)}" fill="#25845b"/><rect x="${xx(i)}" y="${y(z.out)}" width="6" height="${85-y(z.out)}" fill="#c65a60"/><text x="${xx(i)}" y="164" text-anchor="middle" font-size="8" fill="currentColor">${z.m.slice(5)}</text>`).join('')}<polyline fill="none" stroke="#9670cf" stroke-width="2.5" points="${a.map((z,i)=>`${xx(i)},${y(z.acc)}`).join(' ')}"/></svg><div class="line">Saldo acumulado previsto <b>${money(a.at(-1).acc)}</b></div><small>Verde: receitas · vermelho: despesas · lilás: saldo acumulado. Não inclui patrimônio inicial.</small></div>`
+function fcVisual(series){
+  const tone=v=>Math.round(v*100)>0?'up':Math.round(v*100)<0?'down':'flat'
+  const sign=v=>tone(v)==='up'?'+ '+money(v):tone(v)==='down'?'− '+money(Math.abs(v)):money(0)
+  const name=m=>'Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' ')[+m.slice(5)-1]
+  const title=m=>name(m)+' '+m.slice(0,4)
+  const totals=series.reduce((c,z)=>(c[tone(z.net)]++,c),{up:0,down:0,flat:0})
+  const last=series.at(-1), first=series[0]
+  const chart=key=>{
+    const values=series.map(z=>Math.round(z[key]*100)/100)
+    const hi=Math.max(0,...values),lo=Math.min(0,...values),scale=116/(hi-lo||1),base=hi===lo?66:8+hi*scale
+    return `<div class="bars">${values.map((v,i)=>{
+      const z=series[i],h=Math.abs(v)*scale
+      return `<button type="button" aria-label="${title(z.m)} · ${sign(v)}" aria-pressed="${i===0}" onclick="fcPick(this,${i})"><i style="top:${base-(v>0?h:0)}px;height:${h}px;background:var(--${!v?'dim':key==='acc'?'violet':tone(v)})"></i><span>${name(z.m)}</span></button>`
+    }).join('')}<div class="zero" style="top:${base}px"></div></div>
+    ${series.map((z,i)=>`<div class="focusMonth" ${i?'hidden':''}><div class="row"><b>${title(z.m)}</b><b class="${tone(z[key])}">${sign(z[key])}</b></div><div class="sub">${key==='net'?'Resultado do mês':'Acumulado até o mês'} · Toque nas barras para comparar</div></div>`).join('')}`
+  }
+  return `<div class="flux"><div class="fh"><div class="row"><b style="font-size:14px">Saldo previsto</b><span class="sub">${title(first.m)} – ${title(last.m)}</span></div><strong>${sign(last.acc)}</strong>
+  <div class="count">${[['up','positivo'],['down','negativo'],['flat','zerado']].map(([k,n])=>totals[k]||k!=='flat'?`<span class="${k}">${totals[k]} ${totals[k]===1?'mês':'meses'} ${n}${totals[k]===1?'':'s'}</span>`:'').join('')}</div></div>
+  <div class="tabs">${['Saldo mensal','Acumulado'].map((t,i)=>`<button type="button" aria-pressed="${!i}" onclick="fcMode(this,${i})">${t}</button>`).join('')}</div>
+  <div class="plot">${chart('net')}</div><div class="plot" hidden>${chart('acc')}</div>
+  <h3>Mês a mês</h3>${series.map(z=>{
+    let k=tone(z.net),x=z.x,m=z.m,max=Math.max(.01,Math.abs(z.inc),Math.abs(z.out))
+    return `<details class="tile"><summary><div class="row" style="margin-right:22px"><b style="font-size:15px">${title(m)}</b><span class="tag ${k}">${{up:'↗ Positivo',down:'↘ Negativo',flat:'Zerado'}[k]}</span></div>
+    <div class="row" style="margin-top:10px"><span class="sub">${{up:'Sobra',down:'Déficit',flat:'Saldo'}[k]}</span><b class="amt ${k}">${sign(z.net)}</b></div><div class="flow">
+    ${[['Entradas',z.inc,'up'],['Saídas',z.out,'down']].map(([t,v,c])=>`<div><span class="sub">${t}</span><b>${money(v)}</b><div class="track"><i style="width:${Math.abs(v)*100/max}%;background:var(--${c})"></i></div></div>`).join('')}</div></summary>
+    <div class="more">${[['Receitas registradas',x.inc],['Receitas projetadas',x.pi],['Despesas registradas',x.exp],['Despesas projetadas',x.pe],['Saldo acumulado',z.acc]].map(([t,v])=>`<div class="row"><span>${t}</span><b>${money(v)}</b></div>`).join('')}<button onclick="fcDetail('${m}')">Ver composição</button></div></details>`
+  }).join('')}<div class="sub">O acumulado começa em zero, sem o patrimônio inicial.</div></div>`
+}
+function fcPick(b,i){
+  const p=b.closest('.plot')
+  p.querySelectorAll('button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  p.querySelectorAll('.focusMonth').forEach((el,j)=>el.hidden=i!==j)
+}
+function fcMode(b,i){
+  const f=b.closest('.flux'),idx=Array.from(f.querySelector('.plot:not([hidden]) .bars').children).findIndex(el=>el.getAttribute('aria-pressed')==='true')
+  f.querySelectorAll('.tabs button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  f.querySelectorAll('.plot').forEach((el,j)=>{el.hidden=i!==j;if(i===j)fcPick(el,idx)})
 }
 let insightTag='',insightCat='';
 function insightData(m,tag='',cat=''){
@@ -132,11 +166,8 @@ function insightsUI(){
 function fcUI(){
   let now=new Date().toLocaleDateString('sv-SE').slice(0,7),months=Array.from({length:12},(_,i)=>shift(now+'-01',i+1).slice(0,7));
   fcCandidates=fcSuggestions();
-  let ignored=data.forecastIgnored||[],rules=data.forecastRules||[],series=fcSeries(months),worst=series.reduce((a,b)=>b.net<a.net?b:a);
-  return `<section class="fcsection"><div class="fchead"><small>MONO FORECAST · 12 MESES</small><h2>Projeção financeira</h2><p>Planeje o futuro sem alterar seu patrimônio atual.</p></div><div class="fcnav">${[['calendar','Calendário'],['suggest','Sugestões ('+fcCandidates.length+')'],['rules','Recorrências ('+rules.length+')'],['ignored','Ignoradas ('+ignored.length+')']].map(([k,n])=>`<button class="${fcView===k?'fcprimary':''}" onclick="fcView='${k}';render()">${n}</button>`).join('')}</div><button class="wide fcadd" onclick="fcEdit(-1)">＋ Nova projeção manual</button>${fcView==='suggest'?fcCandidates.map((r,i)=>fcCard(r,i,'suggest')).join('')||'<p>Nenhuma sugestão nova.</p>':fcView==='ignored'?ignored.map((r,i)=>fcCard(r,i,'ignored')).join('')||'<p>Nenhuma sugestão ignorada.</p>':fcView==='rules'?rules.map((r,i)=>fcCard(r,i,'rules')).join('')||'<p>Nenhuma recorrência aprovada.</p>':fcGraph(series)+series.map(z=>{
-    let m=z.m,x=z.x;
-    return `<details class="fccard fcmonth"><summary><span>${m.slice(5)}/${m.slice(0,4)} ${m===worst.m?' · Maior pressão':''}</span><small>Saldo previsto: ${money(z.net)} · Saídas: ${money(z.out)}</small></summary><div class="line">Receitas registradas <b>${money(x.inc)}</b></div><div class="line">Receitas projetadas <b>${money(x.pi)}</b></div><div class="line">Despesas registradas <b>${money(x.exp)}</b></div><div class="line">Despesas projetadas <b>${money(x.pe)}</b></div><button onclick="fcDetail('${m}')">Ver composição</button></details>`
-  }).join('')}<p><small>Projeções manuais não são conciliadas automaticamente. Revise as estimativas.</small></p></section>`
+  let ignored=data.forecastIgnored||[],rules=data.forecastRules||[],series=fcSeries(months)
+  return `<section class="fcsection"><div class="fchead"><small>MONO FORECAST · 12 MESES</small><h2>Projeção financeira</h2><p>Planeje o futuro sem alterar seu patrimônio atual.</p></div><div class="fcnav">${[['calendar','Calendário'],['suggest','Sugestões ('+fcCandidates.length+')'],['rules','Recorrências ('+rules.length+')'],['ignored','Ignoradas ('+ignored.length+')']].map(([k,n])=>`<button class="${fcView===k?'fcprimary':''}" onclick="fcView='${k}';render()">${n}</button>`).join('')}</div><button class="wide fcadd" onclick="fcEdit(-1)">＋ Nova projeção manual</button>${fcView==='suggest'?fcCandidates.map((r,i)=>fcCard(r,i,'suggest')).join('')||'<p>Nenhuma sugestão nova.</p>':fcView==='ignored'?ignored.map((r,i)=>fcCard(r,i,'ignored')).join('')||'<p>Nenhuma sugestão ignorada.</p>':fcView==='rules'?rules.map((r,i)=>fcCard(r,i,'rules')).join('')||'<p>Nenhuma recorrência aprovada.</p>':fcVisual(series)}<p><small>Projeções manuais não são conciliadas automaticamente. Revise as estimativas.</small></p></section>`
 }
 const essNames=['Supérflua','Dispensável','Importante','Necessária','Essencial'];
 const suggestedParents={'Energia elétrica':'Moradia','Internet':'Moradia','Farmácia':'Saúde','Combustível':'Transporte','BlaBlaCar':'Transporte','Inglês':'Educação'};
