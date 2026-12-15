@@ -1,0 +1,25 @@
+MONO · desbloqueio password Error
+✔ confirmação sem prompt, criação e reabertura (198.598707ms)
+✔ home sem dados (27.121549ms)
+✔ backup malformado não grava (0.79753ms)
+✔ backup antigo e recuperação criptografada (18.783064ms)
+✔ rollback após erro na tela (1.502703ms)
+✔ duplicidade "12:34:59" (0.915755ms)
+✔ duplicidade 45299/86400 (0.278943ms)
+✔ último minuto (0.106668ms)
+✔ carteira filtrada mantém par (3.380964ms)
+✔ consumo separado (0.403927ms)
+✔ cartão de lançamento (1.754386ms)
+✔ cache inclui scripts e arquivos existentes (1.444027ms)
+✔ seleção explícita mantém compra distinta (7.155203ms)
+✔ transferência e pagamento não duplicam gasto, estorno reduz total (23.271816ms)
+✔ estrutura incompatível e data inválida (0.977306ms)
+✔ sem espaço para recuperação não altera o cofre (0.206646ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.759667

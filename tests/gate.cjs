@@ -1,0 +1,17 @@
+const vm=require('vm'),assert=require('assert/strict'),test=require('node:test')
+test('confirmação sem prompt, criação e reabertura',async()=>{
+ const elements={},storage=new Map()
+ const element=()=>({setAttribute(){},dataset:{},children:[],replaceChildren(){this.children=[]},append(...xs){this.children.push(...xs)},querySelectorAll(){return []},focus(){},select(){},addEventListener(){}})
+ const $=id=>elements[id]??=element()
+ const ctx=vm.createContext({crypto,atob,btoa,TextEncoder,TextDecoder,console,$,window:element(),document:{addEventListener(){},querySelector:$,createElement:element},localStorage:{getItem:k=>storage.get(k),removeItem:k=>storage.delete(k),setItem:(k,v)=>storage.set(k,v)}})
+ const run=s=>vm.runInContext(s,ctx)
+ run(require('fs').readFileSync('vault.js','utf8')+'\nconst key="dummy";let data=null,opened=0;showApp=()=>opened++;gate()')
+ let fields=()=>$('vaultControls').children.filter(e=>e.type==='password')
+ let submit=()=>$('vaultControls').children.find(e=>e.type==='button').onclick()
+ assert.equal(fields().length,2)
+ fields()[0].value='teste-local-1234';fields()[1].value='outro'
+ await submit();assert.equal(storage.size,0);assert.equal($('vaultStatus').textContent,'Senhas diferentes.')
+ fields()[1].value=fields()[0].value;await submit();assert.equal(run('opened'),1)
+ run('secret=null;data=null;gate()');assert.equal(fields().length,1)
+ fields()[0].value='teste-local-1234';await submit();assert.equal(run('opened'),2)
+})

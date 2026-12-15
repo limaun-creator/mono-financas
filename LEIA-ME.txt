@@ -1,5 +1,6 @@
-MONO 2.23.1 — Identidade visual
-Faça backup antes de atualizar. Publique todos os arquivos na raiz do GitHub Pages, incluindo brand/ e brand.css. Não desinstale o PWA nem limpe os dados.
-O iOS pode manter o ícone antigo em atalhos existentes. Não é necessário remover o app para usar a nova interface.
-Paleta e mascote do guia fornecido. Wordmark em curvas. A fonte Inter é usada quando instalada; nos demais dispositivos, a fonte do sistema é usada sem requisições de fontes externas.
-A criptografia, formatos de dados, cálculo e conciliação permanecem os mesmos.
+MONO 2.25.0 • Finanças pessoais
+Use o endereço e o navegador habituais. Não desinstale o PWA nem limpe os dados.
+Guarde uma cópia criptografada externa antes de atualizar. Feche todas as janelas e reabra online para ativar a atualização.
+O cofre existente usa a mesma senha e permanece no dispositivo. A criação de cofre usa dois campos na tela. Se já tinha registros e aparecer a criação, confira o endereço e o perfil do navegador antes de continuar.
+A correção dos horários vale para novas importações. Não há reclassificação automática nem limpeza retroativa de duplicidades.
+Para validar o código, use Node 24 e execute node --test tests/*.cjs.
